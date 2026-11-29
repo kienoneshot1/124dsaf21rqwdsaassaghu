@@ -1,25 +1,28 @@
+ACTIVE_KEY = "01e3••••••••4ac1"
 repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer
-
 getgenv().Config = {
-    ["Team"] = "Pirates",
-    ["Hop Near"] = true,
     ["Yama"] = true,
     ["Tushita"] = true,
     ["Cursed Dual Katana"] = true,
+    ["Soul Guitar"] = false,
+    ["SGT Before CDK"] = false,
     ["Hop CDK"] = {
         ["Raid Castle"] = true,
         ["Soul Reaper"] = true,
         ["Big Mom"] = true,
     },
+    ["Hop Player Near"] = true,
+    ["Full Moon"] = {
+        Api = "",
+        MinLeft = 180,
+        MaxPlayers = 8,
+        MaxAge = 120,
+    },
+    ["Team"] = "Pirates",
+    ["FPS Boost"] = false,
+    ["Api"] = {
+        Url = "https://windey.space/kaiv4/u/kien",
+        Key = "ce2c••••••••38c3",
+    },
 }
-
-task.spawn(function()
-    loadstring(game:HttpGet("https://raw.githubusercontent.com/mewAI36/occacbeta/refs/heads/main/Fully_CDK"))()
-end)
-
-task.wait(1)
-
-_G.Config = {UserID = "e8e35632-52b6-41a7-890b-b511cfa223d7", discord_id = "1050063051644227685", Note = "Pc"}
-pcall(function()
-    loadstring(game:HttpGet("https://cdn.yummydata.click/scripts/trackstatblox"))()
-end)
+loadstring(game:HttpGet("https://api.luaw.dev/files/v2/loaders/8a22aa6778d8718d1146dd219f738c3c.lua"))()
