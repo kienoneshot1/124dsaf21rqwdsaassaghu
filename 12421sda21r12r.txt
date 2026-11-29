@@ -1,28 +1,13 @@
-ACTIVE_KEY = "01e3802f1fa542b6662ca6eb046d4ac1"
-repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer
-getgenv().Config = {
-    ["Yama"] = true,
-    ["Tushita"] = true,
-    ["Cursed Dual Katana"] = true,
-    ["Soul Guitar"] = false,
-    ["SGT Before CDK"] = false,
-    ["Hop CDK"] = {
-        ["Raid Castle"] = true,
-        ["Soul Reaper"] = true,
-        ["Big Mom"] = true,
-    },
-    ["Hop Player Near"] = true,
-    ["Full Moon"] = {
-        Api = "",
-        MinLeft = 180,
-        MaxPlayers = 8,
-        MaxAge = 120,
-    },
-    ["Team"] = "Pirates",
-    ["FPS Boost"] = false,
-    ["Api"] = {
-        Url = "https://windey.space/kaiv4/u/kien",
-        Key = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
-    },
+repeat wait() until game:IsLoaded() and game.Players.LocalPlayer:FindFirstChild("DataLoaded")
+getgenv().modechange = getgenv().modechange or {
+    ['Key'] = 'VIP-C97E-3C92-E98E', -- key script cua m dau
+    ['CDK'] = true,
+    ['Torch Tushita'] = "Fast", -- Slow(tween)
+    ['MM'] = false,
+    ['SGT'] = false,
+    ['HopDarkBeard'] = false,
+    ['Boost FPS'] = false,
+    ['Black Screen'] = false,
+    ['FPS'] = 30
 }
-loadstring(game:HttpGet("https://api.luaw.dev/files/v2/loaders/8a22aa6778d8718d1146dd219f738c3c.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/hihiae/36var/refs/heads/main/djtconmemay.lua"))()
