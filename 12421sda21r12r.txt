@@ -1,3 +1,4 @@
+setfpscap(20)
 ACTIVE_KEY = "01e3802f1fa542b6662ca6eb046d4ac1"
 repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer
 getgenv().Config = {
