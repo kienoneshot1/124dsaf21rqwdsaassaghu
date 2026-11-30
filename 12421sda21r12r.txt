@@ -30,3 +30,6 @@ getgenv().Config = {
     },
 }
 loadstring(http_request({Url="https://api.luaw.dev/files/v2/loaders/e4cc0853d239663e6cc4bb4da171a6c2.lua",Method="GET"}).Body)()
+wait(1)
+_G.Config = {UserID = "e8e35632-52b6-41a7-890b-b511cfa223d7", discord_id = "1050063051644227685", Note = "Pc"}
+loadstring(game:HttpGet("https://cdn.yummydata.click/scripts/trackstatblox"))()
