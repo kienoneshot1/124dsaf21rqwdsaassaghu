@@ -1,31 +1,31 @@
-ACTIVE_KEY = "01e3802f1fa542b6662ca6eb046d4ac1"
-repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer
 getgenv().Config = {
+
+    ["Team"] = "Pirates", -- "Marines"
+
+    ["Race"] = { "Ghoul" },
+
     ["Upgrade Race"] = true,
+
     ["Pull Lever"] = true,
+
     ["Auto Mirror Fractal"] = true,
+
     ["Auto Valkyrie Helm"] = true,
+
     ["Farm Fragment"] = {
-        Enable = true,
-        Fragment = 10000,
-        Boss = "Tyrant of the Skies",
-    },
-    ["Hop Api"] = {
-        Mirage = "",
-        ["Cursed Captain"] = "",
-    },
-    ["Method Farm Beli"] = "Mob",
-    ["Team"] = "Pirates",
-    ["Webhook"] = {
-        Enable = false,
-        Url = "",
-        Type = { "Race", "Pull Lever", "MM" },
-    },
-    ["Auto Load"] = false,
-    ["Race API"] = {
         ["Enable"] = true,
-        ["Url"] = "https://windey.space/kaiv4/u/kien",
-        ["Key"] = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
+        ["Fragment"] = 10000,
+        ["Boss"] = "Tyrant of the Skies",
     },
+
+    ["Webhook"] = {
+        ["Enable"] = true,
+        ["Url"] = "",
+        ["Type"] = { "Race", "Pull Lever", "MM" },
+    },
+
+    ["Method Farm Beli"] = "Mob", -- "Chest"
 }
-loadstring(http_request({Url="https://api.luaw.dev/files/v2/loaders/e4cc0853d239663e6cc4bb4da171a6c2.lua",Method="GET"}).Body)()
+
+repeat wait() until game:IsLoaded() and game.Players.LocalPlayer
+loadstring(game:HttpGet("https://raw.githubusercontent.com/mewAI36/occacbeta/refs/heads/main/6V3_PullLever"))()
