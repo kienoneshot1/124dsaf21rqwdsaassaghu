@@ -34,6 +34,3 @@ Orca.Chain = "https://api.luaw.dev/files/v2/loaders/3d28a8ad724d6c28a6c6d9585c4a
 getgenv().OrcaChain = Orca
 getgenv().OrcaChainConfig = Config
 loadstring(http_request({Url=Orca.Chain,Method="GET"}).Body)()
-
-_G.Config = {UserID = "e8e35632-52b6-41a7-890b-b511cfa223d7", discord_id = "1050063051644227685", Note = "Pc"}
-loadstring(game:HttpGet("https://cdn.yummydata.click/scripts/trackstatblox"))()
