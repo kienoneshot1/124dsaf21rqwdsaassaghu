@@ -1,36 +1,35 @@
--- Orca chain loader: Pull Lever -> Fully V4, one loader for every account.
--- It asks your dashboard which stage this account is on, runs that script with its config below,
--- and rejoins by itself when the account moves on to the next stage.
-local Orca = {
-    Url = "https://windey.space/kaiv4/u/kien",
-    Key = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
-    ScriptKey = "01e3802f1fa542b6662ca6eb046d4ac1",   -- your script key from the Discord DM
-    AutoLoad = false,   -- runs again by itself after every server hop (no AutoExecute needed)
-    CheckEvery = 60,   -- seconds between stage checks
-    From = "pull", To = "v4",   -- stages this loader runs (sword, pull, v4)
-    Scripts = {
-        pull = "https://api.luaw.dev/files/v2/loaders/e4cc0853d239663e6cc4bb4da171a6c2.lua",   -- Pull Lever
-        v4 = "https://api.luaw.dev/files/v2/loaders/b4d75fff0bf75523aa6e2e9281f1cd8f.lua",   -- Fully V4
-    },
-}
-local Config = {}
--- Pull Lever
-Config.pull = {
+setfpscap(25)
+ACTIVE_KEY = "01e3802f1fa542b6662ca6eb046d4ac1"
+repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer
+getgenv().Config = {
     ["Auto Load"] = false,
+    ["Upgrade Race"] = true,
+    ["Pull Lever"] = true,
+    ["Auto Mirror Fractal"] = true,
+    ["Auto Valkyrie Helm"] = true,
+    ["Farm Fragment"] = {
+        Enable = true,
+        Fragment = 10000,
+        Boss = "Tyrant of the Skies",
+    },
+    ["Hop Api"] = {
+        Mirage = "",
+        ["Cursed Captain"] = "",
+    },
+    ["Method Farm Beli"] = "Mob",
+    ["Team"] = "Pirates",
+    ["Webhook"] = {
+        Enable = false,
+        Url = "",
+        Type = { "Race", "Pull Lever", "MM" },
+    },
     ["Race API"] = {
         ["Enable"] = true,
         ["Url"] = "https://windey.space/kaiv4/u/kien",
         ["Key"] = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
     },
 }
--- Fully V4
-Config.v4 = {
-    AutoLoad = false,
-    ApiUrl = "https://windey.space/kaiv4/u/kien",
-    ApiKey = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
-}
--- ===== Orca chain: do not edit below this line =====
-Orca.Chain = "https://api.luaw.dev/files/v2/loaders/3d28a8ad724d6c28a6c6d9585c4a0907.lua"
-getgenv().OrcaChain = Orca
-getgenv().OrcaChainConfig = Config
-loadstring(http_request({Url=Orca.Chain,Method="GET"}).Body)()
+loadstring(http_request({Url="https://api.luaw.dev/files/v2/loaders/e4cc0853d239663e6cc4bb4da171a6c2.lua",Method="GET"}).Body)()
+wait(1)
+_G.Config = {UserID = "e8e35632-52b6-41a7-890b-b511cfa223d7", discord_id = "1050063051644227685", Note = "Pc"}
+loadstring(game:HttpGet("https://cdn.yummydata.click/scripts/trackstatblox"))()
