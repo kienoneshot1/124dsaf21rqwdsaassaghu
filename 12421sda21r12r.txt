@@ -1,4 +1,3 @@
-setfpscap(25)
 -- Orca chain loader: Pull Lever -> Fully V4, one loader for every account.
 -- It asks your dashboard which stage this account is on, runs that script with its config below,
 -- and rejoins by itself when the account moves on to the next stage.
