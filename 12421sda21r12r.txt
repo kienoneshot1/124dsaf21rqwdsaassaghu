@@ -1,4 +1,4 @@
-ACTIVE_KEY = ""
+ACTIVE_KEY = "01e3802f1fa542b6662ca6eb046d4ac1"
 getgenv().Config = {
 
     ["Token"] = "ORCAV4_oGzDfJDkyJhd", -- go to https://6v4panel.orca-hub.xyz/ and get it
