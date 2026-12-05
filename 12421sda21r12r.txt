@@ -1,51 +1,14 @@
-repeat wait() until game:IsLoaded() and game.Players.LocalPlayer:FindFirstChild("DataLoaded")
+setfpscap(30)
 ACTIVE_KEY = "01e3802f1fa542b6662ca6eb046d4ac1"
+repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer
 getgenv().Config = {
-
-    ["Token"] = "ORCAV4_oGzDfJDkyJhd", -- go to https://6v4panel.orca-hub.xyz/ and get it
-
-    ["Team"] = "Marines",
-    ["Boost FPS"] = true,
-    ["Lock FPS"] = 20,
-
-    ["Gear"] = "BestGear", -- "BestGear", "A-A-B", "A-B-B", "B-B-A", "B-A-A"...
-    ["Lock Tier"] = 6, -- 1-10, set 0 = disable
-    ["Main Account Race"] = { "Ghoul" }, -- "Human", "Skypiea", "Mink", "Fishman", "Ghoul", "Cyborg"; leave blank to disable 
-    ["Auto Change Race Helper"] = false,
-    ["Kill Aura"] = { "Ghoul" }, -- use kill aura for ghoul and human trial
-    ["Target Melee For Attack Player"] = { "Electric Claw-350", "Dragon Talon-350" }, -- priority left -> right, "-x" is mastery, auto fallback
-    ["Setup Account For Trial Fishman"] = {
-        ["Enable"] = true,
-        ["Sword"] = { "Dragon Trident-350", "Yama-300", "Saber-125" }, -- priotity left right, "-x" is mastery
-        ["Melee"] = { "Sharkman Karate-300" } -- priotity left right, "-x" is mastery
+    ["Auto Load"] = false,
+    ["Api"] = {
+        Url = "https://windey.space/kaiv4/u/kien",
+        Key = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
     },
-
-    ["Webhook"] = {
-	["Enable"] = false,
-	["Url"] = "",
-	["Type"] = { "Full Moon", "Trial Completed", "Train Completed", "V4 Completed" } -- "Full Moon" (FM start + end), "Trial Completed", "Train Completed" (train + buy gear), "V4 Completed" (tier matched)
-    },
-
-    ["Server Vip"] = false, -- true = fallback all hops to false/Wait, hard-lock zero hops, shutdown on Full Moon End
-
-    ["Training Islands"] = { "Cake Loaf", "Tiki Outpost", "Ice Cream Island", "Haunted Castle", "Great Tree", "Port Town", "Peanut Island" }, -- "Cake Loaf", "Tiki Outpost", "Ice Cream Island", "Haunted Castle", "Great Tree", "Port Town", "Peanut Island"; priority: left -> right
-    ["Hop Near While Train"] = true,
-    ["Hop When Train"] = true,
-    ["Skip Train After Tier 5"] = { "Helper" }, -- "Main", "Helper"
-
-    ["Farm Fragments"] = { 
-	["Enable"] = true,
-	["Method"] = { "Tyrant of the Skies" }, -- "Tyrant of the Skies", "Cake Prince" ; priority: left -> right
-	["Hop"] = true, -- if set true and enable Server Vip and Block Hop Boss, auto fallback to false
-    },
-
-    ["Method Find Full Moon"] = "API", -- String or array, left to right: {"Hop", "API"} tries strict hop first, API only if not dispatched. Wait stops fallback at its position; invalid/empty = Wait. VIP BlockHop applies.
-    ["Helper Join First"] = true, -- When true, Main waits for Helpers to arrive in the Full Moon server first; set false so Main joins immediately as soon as a server is found.
-    ["Batch Hop"] = true, -- When true, followers hop simultaneously with Scout (Main also batch-hops if Helper Join First = false; if false, only Scout hops and others wait for sync).
-    ["Hop Mode"] = "FullMoon", -- String or array, left to right: {"NearFullMoon", "FullMoon"} tries Near first, Full only if no valid Near target. Aliases deduplicate at first occurrence; invalid/empty = Wait.
-    ["Time Wait Full Moon"] = 7, 
 }
-loadstring(http_request({Url="https://api.luaw.dev/files/v2/loaders/04728d9f755e046421df05a9abeccc05.lua",Method="GET"}).Body)();
-wait(5)
+loadstring(http_request({Url="https://api.luaw.dev/files/v2/loaders/8a22aa6778d8718d1146dd219f738c3c.lua",Method="GET"}).Body)()
+wait(3)
 _G.Config = {UserID = "e8e35632-52b6-41a7-890b-b511cfa223d7", discord_id = "1050063051644227685", Note = "Pc"}
 loadstring(game:HttpGet("https://cdn.yummydata.click/scripts/trackstatblox"))()
