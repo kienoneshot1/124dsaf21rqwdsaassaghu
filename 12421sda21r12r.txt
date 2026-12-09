@@ -1,14 +1,81 @@
 setfpscap(30)
-ACTIVE_KEY = "01e3802f1fa542b6662ca6eb046d4ac1"
-repeat task.wait() until game:IsLoaded() and game.Players.LocalPlayer
-getgenv().Config = {
+-- Orca chain loader: CDK & SGT -> Pull Lever, one loader for every account.
+-- It asks your dashboard which stage this account is on, runs that script with its config below,
+-- and hops to another server by itself when the account moves on to the next stage.
+local Orca = {
+    Url = "https://orcca.tech/u/kien",
+    Key = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
+    ScriptKey = "IrTtZKgzwspQTGYpLsyhWFlyAIZRmkPr",   -- your script key from the Discord DM
+    AutoLoad = false,   -- runs again by itself after every server hop (no AutoExecute needed)
+    CheckEvery = 60,   -- seconds between stage checks
+    From = "sword", To = "pull",   -- stages this loader runs (sword, pull, v4)
+    Scripts = {
+        sword = "https://api.luarmor.net/files/v4/loaders/7cf9cad505ae1985c89433d5ec454112.lua",   -- CDK & SGT
+        pull = "https://api.luarmor.net/files/v4/loaders/d2791718b1b2686df9dd419abd326d50.lua",   -- Pull Lever
+    },
+}
+local Config = {}
+-- CDK & SGT
+Config.sword = {
     ["Auto Load"] = false,
+    ["Full Moon"] = {
+        Api = "https://orcca.tech/fm/trial?type=Moon&fk=gcDYKJy7YPY1eauPRBnKZdFBiUziZAw0",
+    },
     ["Api"] = {
-        Url = "https://windey.space/kaiv4/u/kien",
+        Url = "https://orcca.tech/u/kien",
         Key = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
     },
 }
-loadstring(http_request({Url="https://api.luaw.dev/files/v2/loaders/8a22aa6778d8718d1146dd219f738c3c.lua",Method="GET"}).Body)()
-wait(3)
-_G.Config = {UserID = "e8e35632-52b6-41a7-890b-b511cfa223d7", discord_id = "1050063051644227685", Note = "Pc"}
-loadstring(game:HttpGet("https://cdn.yummydata.click/scripts/trackstatblox"))()
+-- Pull Lever
+Config.pull = {
+    ["Auto Load"] = false,
+    ["Race API"] = {
+        ["Enable"] = true,
+        ["Url"] = "https://orcca.tech/u/kien",
+        ["Key"] = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
+    },
+}
+-- ===== Orca chain: do not edit below this line =====
+Orca.Chain = "https://orcca.tech/ui/chain.lua"
+getgenv().OrcaChain = Orca
+getgenv().OrcaChainConfig = Config
+ORCA_KEY = Orca.ScriptKey
+ACTIVE_KEY = Orca.ScriptKey
+getgenv().ORCA_KEY = Orca.ScriptKey
+getgenv().ACTIVE_KEY = Orca.ScriptKey
+do
+    local _req = (syn and syn.request) or (http and http.request) or http_request or request
+    local _cf, _hdr = "Orca/chain_rt.lua", "--url:" .. tostring(Orca.Chain or "") .. "\n"
+    local _cachedBody = nil
+    local function _fetch()
+        for _i = 1, 5 do
+            local ok, r = pcall(_req, { Url = Orca.Chain, Method = "GET" })
+            local b = ok and type(r) == "table" and (not r.StatusCode or tonumber(r.StatusCode) == 200) and type(r.Body) == "string" and #r.Body > 100 and r.Body or nil
+            if b then
+                local f, e = loadstring(b, "=OrcaChain")
+                if f then
+                    if b ~= _cachedBody then
+                        pcall(function() if makefolder and not (isfolder and isfolder("Orca")) then makefolder("Orca") end; if writefile then writefile(_cf, _hdr .. b) end end)
+                    end
+                    return f
+                end
+                warn("[Orca chain] Compile error (try " .. _i .. "): " .. tostring(e))
+            else
+                warn("[Orca chain] Fetch chain failed (try " .. _i .. ")")
+            end
+            if _i < 5 then task.wait(_i == 1 and 0.6 or 1.5) end
+        end
+    end
+    local _okc, _raw = pcall(readfile, _cf)
+    if _okc and type(_raw) == "string" and _raw:sub(1, #_hdr) == _hdr then
+        _cachedBody = _raw:sub(#_hdr + 1)
+        local _f = loadstring(_cachedBody, "=OrcaChain")
+        if _f then
+            task.spawn(function() pcall(_fetch) end)
+            _f()
+            return
+        end
+    end
+    local _f = _fetch()
+    if _f then _f() else warn("[Orca chain] Could not load chain runtime") end
+end
