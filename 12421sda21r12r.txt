@@ -1,4 +1,4 @@
-setfpscap(30)
+setfpscap(20)
 -- Orca chain loader: CDK & SGT -> Pull Lever, one loader for every account.
 -- It asks your dashboard which stage this account is on, runs that script with its config below,
 -- and hops to another server by itself when the account moves on to the next stage.
