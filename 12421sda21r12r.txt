@@ -1,17 +1,15 @@
-setfpscap(20)
--- Orca chain loader: CDK & SGT -> Pull Lever, one loader for every account.
--- It asks your dashboard which stage this account is on, runs that script with its config below,
--- and hops to another server by itself when the account moves on to the next stage.
+setfpscap(25)
 local Orca = {
     Url = "https://orcca.tech/u/kien",
     Key = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
     ScriptKey = "IrTtZKgzwspQTGYpLsyhWFlyAIZRmkPr",   -- your script key from the Discord DM
     AutoLoad = false,   -- runs again by itself after every server hop (no AutoExecute needed)
     CheckEvery = 60,   -- seconds between stage checks
-    From = "sword", To = "pull",   -- stages this loader runs (sword, pull, v4)
+    From = "sword", To = "v4",   -- stages this loader runs (sword, pull, v4)
     Scripts = {
         sword = "https://api.luarmor.net/files/v4/loaders/7cf9cad505ae1985c89433d5ec454112.lua",   -- CDK & SGT
         pull = "https://api.luarmor.net/files/v4/loaders/d2791718b1b2686df9dd419abd326d50.lua",   -- Pull Lever
+        v4 = "https://api.luarmor.net/files/v4/loaders/d903fb622e7c40e80bfac36310c6ec64.lua",   -- Fully V4
     },
 }
 local Config = {}
@@ -34,6 +32,13 @@ Config.pull = {
         ["Url"] = "https://orcca.tech/u/kien",
         ["Key"] = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
     },
+}
+-- Fully V4
+Config.v4 = {
+    AutoLoad = false,
+    FullMoonApi = "https://orcca.tech/fm/trial?type=Moon&fk=gcDYKJy7YPY1eauPRBnKZdFBiUziZAw0",
+    ApiUrl = "https://orcca.tech/u/kien",
+    ApiKey = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
 }
 -- ===== Orca chain: do not edit below this line =====
 Orca.Chain = "https://orcca.tech/ui/chain.lua"
