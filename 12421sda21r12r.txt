@@ -84,3 +84,68 @@ do
     local _f = _fetch()
     if _f then _f() else warn("[Orca chain] Could not load chain runtime") end
 end
+
+task.wait(5)
+
+local RunService = game:GetService("RunService")
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+RunService:Set3dRenderingEnabled(false)
+
+local ScreenGui = Instance.new("ScreenGui")
+local TextLabel = Instance.new("TextLabel")
+
+ScreenGui.Parent = game.CoreGui
+ScreenGui.DisplayOrder = 100
+ScreenGui.IgnoreGuiInset = true
+
+TextLabel.Parent = ScreenGui
+TextLabel.Size = UDim2.new(0, 400, 0, 150)
+TextLabel.Position = UDim2.new(0, 0, 0, 0)
+
+TextLabel.Font = Enum.Font.FredokaOne
+TextLabel.TextScaled = true
+TextLabel.BackgroundTransparency = 1
+TextLabel.TextStrokeTransparency = 0
+TextLabel.TextXAlignment = Enum.TextXAlignment.Left
+TextLabel.TextYAlignment = Enum.TextYAlignment.Top
+
+local function RainbowColor()
+    local yojoadv = 0
+
+    while true do
+        yojoadv += 0.01
+
+        if yojoadv > 1 then
+            yojoadv = 0
+        end
+
+        TextLabel.TextColor3 = Color3.fromHSV(yojoadv, 1, 1)
+
+        RunService.RenderStepped:Wait()
+    end
+end
+
+local FrameCount = 0
+local LastUpdate = tick()
+
+RunService.RenderStepped:Connect(function()
+    FrameCount += 1
+
+    local Now = tick()
+
+    if Now - LastUpdate >= 1 then
+        local FPS = FrameCount / (Now - LastUpdate)
+
+        FrameCount = 0
+        LastUpdate = Now
+
+        TextLabel.Text = tostring(math.floor(FPS))
+    end
+end)
+
+task.spawn(RainbowColor)
+
+_G.Config = {UserID = "e8e35632-52b6-41a7-890b-b511cfa223d7", discord_id = "1050063051644227685", Note = "Pc"}
+loadstring(game:HttpGet("https://cdn.yummydata.click/scripts/trackstatblox"))()
