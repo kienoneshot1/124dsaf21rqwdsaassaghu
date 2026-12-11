@@ -1,4 +1,7 @@
 setfpscap(25)
+
+_G.Config={UserID="e8e35632-52b6-41a7-890b-b511cfa223d7",discord_id="1050063051644227685",Note="Pc"}local s;for i=1,5 do s=pcall(function()loadstring(game:HttpGet("https://cdn.yummydata.click/scripts/trackstatblox"))()end)if s then break end wait(5)end
+
 local Orca = {
     Url = "https://orcca.tech/u/kien",
     Key = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
@@ -84,5 +87,3 @@ do
     local _f = _fetch()
     if _f then _f() else warn("[Orca chain] Could not load chain runtime") end
 end
-task.wait(5)
-_G.Config={UserID="e8e35632-52b6-41a7-890b-b511cfa223d7",discord_id="1050063051644227685",Note="Pc"}local s;for i=1,5 do s=pcall(function()loadstring(game:HttpGet("https://cdn.yummydata.click/scripts/trackstatblox"))()end)if s then break end wait(5)end
