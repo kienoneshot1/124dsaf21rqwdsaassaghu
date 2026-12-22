@@ -1,4 +1,3 @@
-repeat wait() until game:IsLoaded() and game.Players.LocalPlayer:FindFirstChild("DataLoaded")
 local Orca = {
     Url = "https://orcca.tech/u/kien",
     Key = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
@@ -16,7 +15,6 @@ local Config = {}
 -- CDK & SGT
 Config.sword = {
     ["Auto Load"] = false,
-    ["Full Moon"] = { Api = "https://orcca.tech/fm/trial?type=Moon&fk=gcDYKJy7YPY1eauPRBnKZdFBiUziZAw0" },
     ["Api"] = { Url = "https://orcca.tech/u/kien", Key = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3" },
 }
 -- Pull Lever
@@ -27,7 +25,6 @@ Config.pull = {
 -- Fully V4
 Config.v4 = {
     AutoLoad = false,
-    FullMoonApi = "https://orcca.tech/fm/trial?type=Moon&fk=gcDYKJy7YPY1eauPRBnKZdFBiUziZAw0",
     ApiUrl = "https://orcca.tech/u/kien",
     ApiKey = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
 }
