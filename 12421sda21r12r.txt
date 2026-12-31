@@ -1,14 +1,14 @@
 local Orca = {
     Url = "https://orcca.tech/u/kien",
     Key = "ce2c36452908571df58b78dfe7f9746ce1b115f2c0ac38c3",
-    ScriptKey = "INK_6df72a21d9c4502d584b2a92",
+    ScriptKey = "OUcFfQpuZzTLGJJEPtEeCNLwPoXmLhMw",
     AutoLoad = false,
     CheckEvery = 60,
     From = "sword", To = "v4",
     Scripts = {
-        sword = "https://luaprot.net/api/v3/loaders/get/64361831519939925393",
-        pull = "https://luaprot.net/api/v3/loaders/get/18135215864026098339",
-        v4 = "https://luaprot.net/api/v3/loaders/get/65260691779771300570",
+        sword = "https://api.luarmor.net/files/v4/loaders/fb8098e523e121e0e4cc9b82ab1f00e9.lua",
+        pull = "https://api.luarmor.net/files/v4/loaders/db86515ee8795f6f0fdd7fec484ac178.lua",
+        v4 = "https://api.luarmor.net/files/v4/loaders/64ee5bce1d02733fcef0970a5a92039a.lua",
     },
 }
 local Config = {}
@@ -31,6 +31,6 @@ Config.v4 = {
 Orca.Chain = "https://orcca.tech/ui/chain.lua"
 getgenv().OrcaChain = Orca
 getgenv().OrcaChainConfig = Config
-lp_key = Orca.ScriptKey
-getgenv().lp_key = Orca.ScriptKey
+script_key = Orca.ScriptKey;
+getgenv().script_key = Orca.ScriptKey;
 loadstring(http_request({Url=Orca.Chain,Method="GET"}).Body)()
